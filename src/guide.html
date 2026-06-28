@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📖 คู่มือการใช้งานและประโยชน์ของ ElysiaJS + Bun</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;800&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & variables */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      --bg-color: #0b0914;
+      --panel-bg: rgba(255, 255, 255, 0.03);
+      --panel-border: rgba(255, 255, 255, 0.07);
+      --panel-hover: rgba(255, 255, 255, 0.12);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #a855f7;
+      --secondary: #ec4899;
+      --success: #10b981;
+      --accent: #38bdf8;
+    }
+
+    body {
+      font-family: 'Sarabun', 'Outfit', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg-color) 80%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--panel-border);
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f3f4f6 0%, #a855f7 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid var(--primary);
+      padding-left: 14px;
+    }
+
+    /* Benefits List */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.25s ease;
+    }
+
+    .benefit-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-2px);
+    }
+
+    .benefit-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .benefit-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .benefit-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Steps List */
+    .step-item {
+      position: relative;
+      padding-left: 40px;
+      margin-bottom: 35px;
+    }
+
+    .step-item::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 24px;
+      bottom: -45px;
+      width: 2px;
+      background: rgba(168, 85, 247, 0.2);
+    }
+
+    .step-item:last-child::before {
+      display: none;
+    }
+
+    .step-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+    }
+
+    .step-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    /* Code blocks */
+    .code-block {
+      background: #05040a;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 18px;
+      margin: 15px 0;
+      overflow-x: auto;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.8);
+      color: #cbd5e1;
+    }
+
+    .code-keyword { color: #f472b6; }
+    .code-string { color: #34d399; }
+    .code-comment { color: #64748b; font-style: italic; }
+    .code-function { color: #60a5fa; }
+    .code-type { color: #fb7185; }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--panel-border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--panel-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    
+    <header>
+      <div class="brand">
+        <span style="font-size: 2.2rem;">🦊</span>
+        <div>
+          <h1 class="brand-title">ElysiaJS คู่มือและการใช้</h1>
+          <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Learn & Understand</span>
+        </div>
+      </div>
+      <a href="/" class="btn btn-outline">🏠 กลับหน้าหลัก Dashboard</a>
+    </header>
+
+    <!-- Section 1: Benefits -->
+    <div class="panel">
+      <h2 class="section-title">🌟 ประโยชน์ของ ElysiaJS (Why ElysiaJS?)</h2>
+      
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <span class="benefit-icon">⚡</span>
+          <div class="benefit-name">ความเร็วที่เหนือระดับ (Extreme Performance)</div>
+          <div class="benefit-desc">พัฒนาขึ้นสำหรับ Bun Runtime โดยเฉพาะ ทำให้ทำงานได้เร็วเป็นลำดับต้นๆ ของวงการ (เร็วกว่า Express.js หลายสิบเท่า และประสิทธิภาพใกล้เคียงเฟรมเวิร์กภาษา Go/Rust)</div>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🛡️</span>
+          <div class="benefit-name">Type Safety เต็มรูปแบบ (Type Validation)</div>
+          <div class="benefit-desc">ทำงานร่วมกับ Sinclair TypeBox ในการระบุ Schema เพื่อกรองข้อมูลขาเข้า (Query, Body, Header, Params) หากส่งข้อมูลผิด เซิร์ฟเวอร์จะคืนค่า Error แจ้งเตือนแบบไม่มีหลุด</div>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🔗</span>
+          <div class="benefit-name">End-to-End Type Sharing (Eden)</div>
+          <div class="benefit-desc">สามารถแชร์ "ประเภทข้อมูล (Types)" ของ backend ไปที่ frontend (เช่น React, Vue, Next.js) ได้โดยตรง พิมพ์โค้ดฝั่ง client ปุ๊บจะตรวจจับพารามิเตอร์ของ API ปั๊บโดยไม่ต้องสร้าง SDK ใหม่</div>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">📝</span>
+          <div class="benefit-name">สร้างเอกสารอัตโนมัติ (Auto Swagger UI)</div>
+          <div class="benefit-desc">เพียงแค่เพิ่มปลั๊กอินบรรทัดเดียว เซิร์ฟเวอร์จะแปลงโค้ดและ validation schema ไปเป็นเว็บบอร์ดทดสอบ API หรือ Swagger UI ที่พร้อมใช้งานทันที ไม่ต้องเขียนคำอธิบายแยกเอง</div>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🧩</span>
+          <div class="benefit-name">เป็นมิตรต่อผู้ใช้งาน (Developer Friendly)</div>
+          <div class="benefit-desc">สถาปัตยกรรมอ่านง่าย ใช้สไตล์ Chainable Method (เขียนต่อจุด `.get()`, `.post()`) คล้ายกับ Express ทำให้เขียนโค้ดได้กระชับ สั้น และเข้าใจง่ายมาก</div>
+        </div>
+
+        <div class="benefit-card">
+          <span class="benefit-icon">🔌</span>
+          <div class="benefit-name">พร้อมใช้นวัตกรรมใหม่ (Built on Bun)</div>
+          <div class="benefit-desc">ใช้งานฟังก์ชันสุดล้ำของ Bun ได้ฟรี เช่น ระบบ Hot-reload ที่รวดเร็ว, การเชื่อมต่อ SQLite ในตัว, หรือการแชร์ไฟล์แบบ Static ที่แทบไม่มี Latency</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: How to Use -->
+    <div class="panel">
+      <h2 class="section-title">🛠️ วิธีการใช้งานเบื้องต้น (How to Get Started)</h2>
+
+      <!-- Step 1 -->
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-title">การเริ่มสร้างโปรเจกต์ใหม่ (Initialization)</div>
+        <p class="benefit-desc">คุณสามารถเปิดใช้งานโปรเจกต์ Elysia ใหม่บนโฟลเดอร์เปล่าได้ง่ายๆ ด้วยคำสั่งสร้างอัตโนมัติของ Bun:</p>
+        <div class="code-block">
+          bun create elysia my-app<br>
+          <span class="code-comment"># หรือลงในโปรเจกต์เดิมที่มีอยู่แล้ว</span><br>
+          bun add elysia
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-title">โครงสร้างโค้ดเริ่มต้น (Basic Structure)</div>
+        <p class="benefit-desc">สร้างเซิร์ฟเวอร์ด้วยการประกาศ `new Elysia()` และใส่ Route การดักจับ HTTP Methods:</p>
+        <div class="code-block">
+          <span class="code-keyword">import</span> { Elysia } <span class="code-keyword">from</span> <span class="code-string">"elysia"</span>;<br><br>
+          <span class="code-keyword">const</span> app = <span class="code-keyword">new</span> <span class="code-function">Elysia</span>()<br>
+          &nbsp;&nbsp;.<span class="code-function">get</span>(<span class="code-string">"/"</span>, () => <span class="code-string">"สวัสดี Elysia 🦊"</span>)<br>
+          &nbsp;&nbsp;.<span class="code-function">listen</span>(<span class="code-type">3000</span>);<br><br>
+          console.<span class="code-function">log</span>(<span class="code-string">`Server is running at ${app.server?.hostname}:${app.server?.port}`</span>);
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-title">การตรวจเช็กและกรองข้อมูล (Validation & Type Safety)</div>
+        <p class="benefit-desc">ความโดดเด่นของ Elysia คือระบบตรวจจับข้อมูลด้วย `t` โดยสร้างกติกาใน Object แนบท้าย Route:</p>
+        <div class="code-block">
+          <span class="code-keyword">import</span> { Elysia, t } <span class="code-keyword">from</span> <span class="code-string">"elysia"</span>;<br><br>
+          <span class="code-keyword">new</span> <span class="code-function">Elysia</span>()<br>
+          &nbsp;&nbsp;.<span class="code-function">post</span>(<span class="code-string">"/user"</span>, ({ body }) => {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> { status: <span class="code-string">"บันทึกแล้ว"</span>, name: body.name };<br>
+          &nbsp;&nbsp;}, {<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;body: t.<span class="code-function">Object</span>({<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;name: t.<span class="code-function">String</span>({ minLength: <span class="code-type">2</span> }), <span class="code-comment">// ตรวจจับว่าต้องเป็นตัวหนังสือและยาวอย่างน้อย 2 ตัวอักษร</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;age: t.<span class="code-function">Number</span>()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-comment">// ตรวจจับว่าต้องส่งตัวเลขเท่านั้น</span><br>
+          &nbsp;&nbsp;&nbsp;&nbsp;})<br>
+          &nbsp;&nbsp;})<br>
+          &nbsp;&nbsp;.<span class="code-function">listen</span>(<span class="code-type">3000</span>);
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-title">การรันและดูผลลัพธ์แบบเรียลไทม์ (Running development server)</div>
+        <p class="benefit-desc">สั่งรันเซิร์ฟเวอร์ในโหมดพัฒนา โดย Bun จะรีสตาร์ตเซิร์ฟเวอร์ให้อัตโนมัติเมื่อมีการบันทึกโค้ด:</p>
+        <div class="code-block">
+          bun run --watch src/index.ts
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Summary Action -->
+    <div class="panel" style="text-align: center;">
+      <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: #fff;">อยากลองของจริงใช่ไหม?</h3>
+      <p class="benefit-desc" style="margin-bottom: 24px;">เข้าไปยังแดชบอร์ดที่คุณควบคุมเพื่อยิง API และตรวจสอบการทำงานของประเภทข้อมูลแบบสดๆ</p>
+      <a href="/" class="btn btn-glow">🚀 เข้าสู่ Developer Portal Dashboard</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
